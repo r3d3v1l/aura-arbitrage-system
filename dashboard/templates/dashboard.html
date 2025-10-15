@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Arbitrage Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #1a1a1a; color: white; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .metric-card { background: #2a2a2a; padding: 20px; border-radius: 10px; text-align: center; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #4CAF50; }
+        .metric-label { color: #ccc; margin-top: 10px; }
+        .status { color: #4CAF50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Aura Arbitrage Dashboard</h1>
+        <p class="status">System Status: <span id="status">Active</span></p>
+    </div>
+    
+    <div class="metrics">
+        <div class="metric-card">
+            <div class="metric-value" id="total-profit">$0.00</div>
+            <div class="metric-label">Total Profit</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value" id="success-rate">0%</div>
+            <div class="metric-label">Success Rate</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value" id="total-trades">0</div>
+            <div class="metric-label">Total Trades</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value" id="hourly-profit">$0.00</div>
+            <div class="metric-label">Hourly Profit</div>
+        </div>
+    </div>
+
+    <script>
+        function updateMetrics() {
+            fetch('/api/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('total-profit').textContent = '$' + data.total_profit.toFixed(2);
+                    document.getElementById('success-rate').textContent = data.success_rate.toFixed(1) + '%';
+                    document.getElementById('total-trades').textContent = data.total_trades;
+                    document.getElementById('hourly-profit').textContent = '$' + data.hourly_profit.toFixed(2);
+                    document.getElementById('status').textContent = data.status;
+                });
+        }
+        
+        updateMetrics();
+        setInterval(updateMetrics, 5000);
+    </script>
+</body>
+</html>

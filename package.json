@@ -1,0 +1,31 @@
+{
+  "name": "aura-arbitrage-system",
+  "version": "1.0.0",
+  "description": "Advanced DeFi Flash Loan Arbitrage System with ML Integration",
+  "main": "src/aura_enhanced.py",
+  "scripts": {
+    "deploy:testnet": "node scripts/deploy-testnet.js",
+    "deploy:mainnet": "node scripts/deploy.js",
+    "test": "npx hardhat test",
+    "compile": "npx hardhat compile"
+  },
+  "keywords": [
+    "defi",
+    "arbitrage",
+    "flash-loans",
+    "polygon",
+    "trading-bot",
+    "machine-learning"
+  ],
+  "author": "Aura Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "@aave/protocol-v2": "^1.0.1",
+    "@openzeppelin/contracts": "^4.9.0",
+    "ethers": "^6.7.0",
+    "hardhat": "^2.17.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0"
+  }
+}
